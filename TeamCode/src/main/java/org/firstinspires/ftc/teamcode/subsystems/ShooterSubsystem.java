@@ -19,8 +19,8 @@ public class ShooterSubsystem extends SubsystemBase {
     private PDController pdController;
 
     public static double kD = 0.0;
-    public static double kF = 0.9;
-    public static double kP = 0.9;
+    public static double kF = 0.5;
+    public static double kP = 0.01;
 
 
     public ShooterSubsystem(HardwareMap hwMap){
@@ -62,10 +62,11 @@ public class ShooterSubsystem extends SubsystemBase {
         pdController.setD(kD);
         double correction = pdController.calculate(targetRPM, currentRPM);
 
-        double ff = kF * (targetRPM / 6000.0);
-        double power = ff + correction;
-        //power = Math.max(-1.0, Math.min(1.0, power));
-        power = Range.clip(power, -1.0, 1);
+            double ff = kF * (targetRPM / 6000.0);
+            double power = ff + correction;
+            //power = Math.max(-1.0, Math.min(1.0, power));
+            power = Range.clip(power, -1.0, 1);
+
 
         shooter1.setPower(-power);
         //shooter2.setPower(-power);

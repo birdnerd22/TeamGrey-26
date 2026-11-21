@@ -13,10 +13,9 @@ import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsystem;
 public class ShooterPIDTuning extends OpMode {
 
     // -------- Dashboard tuning variables -------------
-    public static double TARGET_RPM = 3000;
+    public static double TARGET_RPM = 4000;
     public static double kD = 0.0;
-    public static double kF = 0.0;
-    public static double kI = 0.0;
+    public static double kF = 0.5;
     public static double kP = 0.01;
 
 
@@ -34,12 +33,11 @@ public class ShooterPIDTuning extends OpMode {
         ShooterSubsystem.kP = kP;
         ShooterSubsystem.kD = kD;
         ShooterSubsystem.kF = kF;
-        ShooterSubsystem.kI = kI;
 
-        if(gamepad1.left_bumper){
+        if(gamepad1.a){
             shooter.runToRPM(TARGET_RPM);
         }
-        else if (!gamepad1.left_bumper) {
+        else if (!gamepad1.a) {
             shooter.setPower(0);
         }
 
@@ -48,7 +46,6 @@ public class ShooterPIDTuning extends OpMode {
         telemetry.addData("kP", kP);
         telemetry.addData("kD", kD);
         telemetry.addData("kF", kF);
-        telemetry.addData("kI", kI);
         telemetry.update();
 
     }

@@ -45,8 +45,9 @@ public class DriveSubsystem extends SubsystemBase {
 
 
     }
-    public void setMotors(double y, double x, double rx){
+    public void setMotors(double x, double y, double rx){
         pinpoint.update();
+
 
         double heading = pinpoint.getHeading(AngleUnit.RADIANS);
         //cubic scaling for smooth low-speed control
@@ -82,6 +83,22 @@ public class DriveSubsystem extends SubsystemBase {
         lb.setPower(0.0);
         rf.setPower(0.0);
         rb.setPower(0.0);
+    }
+
+    public void resetIMU(){
+        pinpoint.resetPosAndIMU();
+    }
+
+    public double getPosX(){
+        return pinpoint.getPosX(DistanceUnit.CM);
+    }
+    public double getPosY(){
+        return pinpoint.getPosY(DistanceUnit.CM);
+
+    }
+
+    public double getHeading(){
+        return pinpoint.getHeading(AngleUnit.DEGREES);
     }
 }
 

@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.commands.IntakeCommand;
 import org.firstinspires.ftc.teamcode.commands.RobotCentricCommand;
+import org.firstinspires.ftc.teamcode.commands.ShooterRPMCommand;
 import org.firstinspires.ftc.teamcode.subsystems.DriveSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.commands.ShootPowerCommand;
@@ -18,7 +19,7 @@ public class AllMechanismTele extends OpMode {
     ShooterSubsystem shooterSubsystem;
     RobotCentricCommand driveCommand;
     IntakeCommand intakeCommand;
-   // ShooterRPMCommand shooterRPMCommand;
+    ShooterRPMCommand shooterRPMCommand;
     ShootPowerCommand shootPowerCommand;
 
 
@@ -29,23 +30,28 @@ public class AllMechanismTele extends OpMode {
          shooterSubsystem = new ShooterSubsystem(hardwareMap);
         driveCommand = new RobotCentricCommand(driveSubsystem, gamepad1);
         intakeCommand = new IntakeCommand(intakeSubsystem, gamepad1);
-        //shooterRPMCommand.ShootRPM(shooterSubsystem, gamepad1);
+        shooterRPMCommand = new ShooterRPMCommand(shooterSubsystem, gamepad1);
         shootPowerCommand = new ShootPowerCommand(shooterSubsystem, gamepad1);
 
     }
 
     @Override
     public void loop() {
-        //driveCommand.execute();
+        driveCommand.execute();
         intakeCommand.execute();
-        //shooterRPMCommand.execute();
+        shooterRPMCommand.execute();
 
         if (gamepad1.x){
             driveCommand.brake();
         }
 
+        if(gamepad1.y){
+            driveCommand.resetIMU();
+        }
 
-
-
+        telemetry.addData("Shooter RPM", shooterSubsystem.getCurrentRPM());
+        telemetry.addData("Robot X", driveSubsystem.getPosX());
+        telemetry.addData("Robot Y", driveSubsystem.getPosY());
+        telemetry.addData("Robot Heading", driveSubsystem.getHeading());
     }
 }

@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.pedro.pathingopmodes;
 
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.api.PoseFactory;
@@ -19,6 +20,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 
 @Autonomous
+@Disabled
 public class FirstPedroPath extends OpMode {
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();

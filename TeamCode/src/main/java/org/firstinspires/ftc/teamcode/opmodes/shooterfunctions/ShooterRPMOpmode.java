@@ -14,7 +14,7 @@ public class ShooterRPMOpmode extends OpMode {
     @Override
     public void init() {
         shooterSubsystem = new ShooterSubsystem(hardwareMap);
-        shooterRPMCommand.ShootRPM(shooterSubsystem, gamepad1);
+        shooterRPMCommand = new ShooterRPMCommand(shooterSubsystem, gamepad1);
 
     }
 

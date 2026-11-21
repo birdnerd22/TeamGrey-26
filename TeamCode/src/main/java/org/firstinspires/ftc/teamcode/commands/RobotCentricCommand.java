@@ -25,4 +25,8 @@ public class RobotCentricCommand extends CommandBase {
         driveSubsystem.brake();
     }
 
+    public void resetIMU(){
+        driveSubsystem.resetIMU();
+    }
+
 }

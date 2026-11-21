@@ -10,7 +10,7 @@ public class ShooterRPMCommand extends CommandBase {
     ShooterSubsystem shooterSubsystem;
     private Gamepad gamepad;
 
-    public void ShootRPM(ShooterSubsystem shooterSubsystem, Gamepad gamepad){
+    public  ShooterRPMCommand(ShooterSubsystem shooterSubsystem, Gamepad gamepad){
         this.shooterSubsystem = shooterSubsystem;
         this.gamepad = gamepad;
         addRequirements(shooterSubsystem);
@@ -18,10 +18,10 @@ public class ShooterRPMCommand extends CommandBase {
 
     @Override
     public void execute() {
-        if(gamepad.right_bumper){
+        if(gamepad.left_bumper && !gamepad.right_bumper){
             shooterSubsystem.runToRPM(3000);
-        } else if(gamepad.right_trigger == 1){
-            shooterSubsystem.runToRPM(5000);
+        } else if(gamepad.right_bumper && !gamepad.left_bumper){
+            shooterSubsystem.runToRPM(4000);
         } else{
             shooterSubsystem.stop();
         }

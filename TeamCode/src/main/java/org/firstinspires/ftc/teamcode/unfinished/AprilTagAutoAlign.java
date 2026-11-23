@@ -43,7 +43,6 @@ public class AprilTagAutoAlign extends OpMode {
 
     @Override
     public void start() {
-        super.start();
         resetRuntime();
         curTime = getRuntime();
         limelight.start();

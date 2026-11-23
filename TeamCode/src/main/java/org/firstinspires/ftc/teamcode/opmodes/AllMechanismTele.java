@@ -1,13 +1,14 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
-import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.commands.FeederCommand;
 import org.firstinspires.ftc.teamcode.commands.IntakeCommand;
 import org.firstinspires.ftc.teamcode.commands.RobotCentricCommand;
 import org.firstinspires.ftc.teamcode.commands.ShooterRPMCommand;
 import org.firstinspires.ftc.teamcode.subsystems.DriveSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.commands.ShootPowerCommand;
 import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsystem;
@@ -15,12 +16,13 @@ import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsystem;
 public class AllMechanismTele extends OpMode {
     IntakeSubsystem intakeSubsystem;
     DriveSubsystem driveSubsystem;
-
     ShooterSubsystem shooterSubsystem;
+    FeederSubsystem feederSubsystem;
     RobotCentricCommand driveCommand;
     IntakeCommand intakeCommand;
     ShooterRPMCommand shooterRPMCommand;
     ShootPowerCommand shootPowerCommand;
+    FeederCommand feederCommand;
 
 
     @Override
@@ -28,10 +30,12 @@ public class AllMechanismTele extends OpMode {
          driveSubsystem = new DriveSubsystem(hardwareMap);
          intakeSubsystem = new IntakeSubsystem(hardwareMap);
          shooterSubsystem = new ShooterSubsystem(hardwareMap);
+         feederSubsystem = new FeederSubsystem(hardwareMap);
         driveCommand = new RobotCentricCommand(driveSubsystem, gamepad1);
-        intakeCommand = new IntakeCommand(intakeSubsystem, gamepad1);
-        shooterRPMCommand = new ShooterRPMCommand(shooterSubsystem, gamepad1);
-        shootPowerCommand = new ShootPowerCommand(shooterSubsystem, gamepad1);
+        intakeCommand = new IntakeCommand(intakeSubsystem, gamepad2);//change to 2
+        shooterRPMCommand = new ShooterRPMCommand(shooterSubsystem, gamepad2);//change to 2
+        shootPowerCommand = new ShootPowerCommand(shooterSubsystem, gamepad2);
+        feederCommand = new FeederCommand(feederSubsystem, gamepad2);
 
     }
 
@@ -40,6 +44,7 @@ public class AllMechanismTele extends OpMode {
         driveCommand.execute();
         intakeCommand.execute();
         shooterRPMCommand.execute();
+        feederCommand.execute();
 
         if (gamepad1.x){
             driveCommand.brake();

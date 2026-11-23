@@ -19,9 +19,9 @@ public class ShooterRPMCommand extends CommandBase {
     @Override
     public void execute() {
         if(gamepad.left_bumper && !gamepad.right_bumper){
-            shooterSubsystem.runToRPM(3000);
+            shooterSubsystem.runToRPM(6000);
         } else if(gamepad.right_bumper && !gamepad.left_bumper){
-            shooterSubsystem.runToRPM(4000);
+            shooterSubsystem.runToRPM(5000);
         } else{
             shooterSubsystem.stop();
         }

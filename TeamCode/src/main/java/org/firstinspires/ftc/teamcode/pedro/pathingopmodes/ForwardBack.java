@@ -15,17 +15,22 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-import org.firstinspires.ftc.teamcode.commands.IntakeCommand;
+import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 
+import java.util.Timer;
+
 @Autonomous(name = "ForwardBack", group = "Autonomous")
-@Disabled
+
     public class ForwardBack extends LinearOpMode {
 
         private Follower follower;
-        private IntakeSubsystem intakeSubsystem;
+        IntakeSubsystem intakeSubsystem;
+
+        private double timer = 0;
 
         private final PoseFactory poseFactory = PoseFactory.degrees();
 
@@ -33,11 +38,18 @@ import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
         private final Pose forward = poseFactory.of(29.943, 67.8979, 89.2011);
         private final Pose back = poseFactory.of(29.0288, 5.5927, 89.1594);
 
+        // ------------------- Command Builds -----------------
+        Command intakeCommand = Command.build().setExecute(() -> {
+            //where the robot does the thing(like intake or shoot)
+            intakeSubsystem.setPower(1.0);
+        }).setEnd(endCondition -> intakeSubsystem.setPower(0.0)
+                )//what happens when the command is done(usually stop intaking)
+                .setDone(()-> timer > 5);//what triggers the end of the command
+
         // Autonomous routine
         public Command autoRoutine() {
             return sequential(
-                    follow(follower, forward()),
-
+                    follow(follower, forward()).raceWith(intakeCommand),
                     follow(follower, back())
             );
         }
@@ -49,12 +61,16 @@ import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
             follower.setPose(start);
             follower.update();
 
+            intakeSubsystem = new IntakeSubsystem(hardwareMap);
+            timer = getRuntime();
+
             waitForStart();
             schedule(autoRoutine());
 
             while (opModeIsActive()) {
                 follower.update();
                 Scheduler.execute();
+                timer = getRuntime();
 
                 telemetry.addData("x", follower.pose().x());
                 telemetry.addData("y", follower.pose().y());
@@ -64,6 +80,7 @@ import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
                     telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
                     telemetry.addData("Path number", follower.pathIndex());
                 }
+
 
                 telemetry.update();
             }

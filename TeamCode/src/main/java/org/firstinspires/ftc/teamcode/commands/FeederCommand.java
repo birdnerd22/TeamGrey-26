@@ -17,9 +17,9 @@ public class FeederCommand extends CommandBase {
     }
     public void execute(){
         if(gamepad.right_trigger == 1){
-            feederSubsystem.setPower(1.0);
+            feederSubsystem.setPower(0.7);
         } else if(gamepad.left_trigger == 1){
-            feederSubsystem.setPower(-1.0);
+            feederSubsystem.setPower(-0.7);
         } else {
             feederSubsystem.setPower(0.0);
         }

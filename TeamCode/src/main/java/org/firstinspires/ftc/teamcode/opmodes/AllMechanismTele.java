@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -16,6 +17,7 @@ import org.firstinspires.ftc.teamcode.commands.ShootPowerCommand;
 import org.firstinspires.ftc.teamcode.subsystems.PIDdriveSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsystem;
 @TeleOp
+@Config
 public class AllMechanismTele extends OpMode {
     IntakeSubsystem intakeSubsystem;
    // DriveSubsystem driveSubsystem;

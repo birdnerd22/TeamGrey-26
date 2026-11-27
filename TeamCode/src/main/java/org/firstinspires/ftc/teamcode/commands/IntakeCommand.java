@@ -21,7 +21,7 @@ public class IntakeCommand extends CommandBase{
         if(gamepad.a){
             intakeSubsystem.setPower(1.0);
         } else if (gamepad.b) {
-            intakeSubsystem.setPower(-1.0);
+            intakeSubsystem.setPower(-0.5);
         } else {
             intakeSubsystem.setPower(0.0);
         }

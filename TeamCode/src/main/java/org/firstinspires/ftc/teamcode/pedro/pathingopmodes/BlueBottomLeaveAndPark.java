@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.pedro.pathingopmodes;
 
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -11,7 +10,6 @@ import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -20,15 +18,15 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "Blue Bottom Leave&Park", group = "Autonomous")
-public class BlueBottomLeavePark extends LinearOpMode {
+public class BlueBottomLeaveAndPark extends LinearOpMode {
 
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(58.3716, 8.0496, 90);
-    private final Pose path1 = poseFactory.of(4.7922, 105.6129, 0);
-    private final Pose path1Control1 = poseFactory.of(16.1121, 26.9333, 0);
+    private final Pose start = poseFactory.of(81.3994, 7.9471, 90);
+    private final Pose path1 = poseFactory.of(131.9442, 34.9808, 180);
+    private final Pose path1Control1 = poseFactory.of(102.9529, 31.9856, 0);
 
     // Autonomous routine
     public Command autoRoutine() {

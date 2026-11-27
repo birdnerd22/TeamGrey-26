@@ -20,7 +20,7 @@ public class ShooterSubsystem extends SubsystemBase {
 
     public static double kD = 0.0;
     public static double kF = 0.5;
-    public static double kP = 0.01;
+    public static double kP = 0.07;
 
 
     public ShooterSubsystem(HardwareMap hwMap){
@@ -69,7 +69,6 @@ public class ShooterSubsystem extends SubsystemBase {
 
 
         shooter1.setPower(-power);
-        //shooter2.setPower(-power);
     }
 
    /* public double calculateRPM(double distance) {

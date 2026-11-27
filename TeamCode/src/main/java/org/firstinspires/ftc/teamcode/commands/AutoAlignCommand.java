@@ -38,7 +38,7 @@ public class AutoAlignCommand extends CommandBase {
 
        strafe = Range.clip(strafe, -0.7, 0.7);
 
-       driveSubsystem.setMotors(-strafe, 0, 0);
+       driveSubsystem.setMotors(0, -strafe, 0);
     }
 
     public void end(boolean interrupted){

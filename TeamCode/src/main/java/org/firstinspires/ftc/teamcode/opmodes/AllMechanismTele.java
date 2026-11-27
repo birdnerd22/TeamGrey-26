@@ -13,11 +13,13 @@ import org.firstinspires.ftc.teamcode.subsystems.DriveSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.commands.ShootPowerCommand;
+import org.firstinspires.ftc.teamcode.subsystems.PIDdriveSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsystem;
 @TeleOp
 public class AllMechanismTele extends OpMode {
     IntakeSubsystem intakeSubsystem;
-    DriveSubsystem driveSubsystem;
+   // DriveSubsystem driveSubsystem;
+    PIDdriveSubsystem piddrivesubsystem;
     ShooterSubsystem shooterSubsystem;
     FeederSubsystem feederSubsystem;
     RobotCentricCommand driveCommand;
@@ -32,18 +34,21 @@ public class AllMechanismTele extends OpMode {
 
     @Override
     public void init() {
-         driveSubsystem = new DriveSubsystem(hardwareMap);
+        limelight = hardwareMap.get(Limelight3A.class, "limelight");
+        limelight.pipelineSwitch(8);//8 is blue alliance 9 is red
+         piddrivesubsystem = new PIDdriveSubsystem(hardwareMap);
          intakeSubsystem = new IntakeSubsystem(hardwareMap);
          shooterSubsystem = new ShooterSubsystem(hardwareMap);
          feederSubsystem = new FeederSubsystem(hardwareMap);
-        driveCommand = new RobotCentricCommand(driveSubsystem, gamepad1);
-        autoAlignCommand = new AutoAlignCommand(driveSubsystem, limelight);
+        driveCommand = new RobotCentricCommand(piddrivesubsystem, gamepad1);
+        //autoAlignCommand = new AutoAlignCommand(piddrivesubsystem, limelight);
         intakeCommand = new IntakeCommand(intakeSubsystem, gamepad2);
         shooterRPMCommand = new ShooterRPMCommand(shooterSubsystem, gamepad2);
         shootPowerCommand = new ShootPowerCommand(shooterSubsystem, gamepad2);
         feederCommand = new FeederCommand(feederSubsystem, gamepad2);
 
-        limelight.pipelineSwitch(8);//8 is blue alliance 9 is red
+
+
 
     }
 
@@ -67,12 +72,12 @@ public class AllMechanismTele extends OpMode {
             driveCommand.resetIMU();
         }
         if(gamepad1.b){
-            autoAlignCommand.execute();
+            //autoAlignCommand.execute();
         }
 
         telemetry.addData("Shooter RPM", shooterSubsystem.getCurrentRPM());
-        telemetry.addData("Robot X", driveSubsystem.getPosX());
-        telemetry.addData("Robot Y", driveSubsystem.getPosY());
-        telemetry.addData("Robot Heading", driveSubsystem.getHeading());
+        telemetry.addData("Robot X", piddrivesubsystem.getPosX());
+        telemetry.addData("Robot Y", piddrivesubsystem.getPosY());
+        telemetry.addData("Robot Heading", piddrivesubsystem.getHeading());
     }
 }

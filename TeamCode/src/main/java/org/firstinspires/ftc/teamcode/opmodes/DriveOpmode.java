@@ -6,18 +6,19 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.commands.RobotCentricCommand;
 import org.firstinspires.ftc.teamcode.subsystems.DriveSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.PIDdriveSubsystem;
 
 @TeleOp
 @Disabled
 public class DriveOpmode extends OpMode {
 
-    DriveSubsystem driveSubsystem;
+    PIDdriveSubsystem piddriveSubsystem;
     RobotCentricCommand driveCommand;
 
     @Override
     public void init() {
         DriveSubsystem driveSubsystem = new DriveSubsystem(hardwareMap);
-        driveCommand = new RobotCentricCommand(driveSubsystem, gamepad1);
+        driveCommand = new RobotCentricCommand(piddriveSubsystem, gamepad1);
 
     }
 

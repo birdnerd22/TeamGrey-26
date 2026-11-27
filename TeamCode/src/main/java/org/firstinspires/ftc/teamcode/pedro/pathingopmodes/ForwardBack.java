@@ -22,7 +22,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 
 import java.util.Timer;
-
+@Disabled
 @Autonomous(name = "ForwardBack", group = "Autonomous")
 
     public class ForwardBack extends LinearOpMode {

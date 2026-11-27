@@ -19,8 +19,8 @@ public class ShooterSubsystem extends SubsystemBase {
     private PDController pdController;
 
     public static double kD = 0.0;
-    public static double kF = 0.5;
-    public static double kP = 0.07;
+    public static double kF = 0.3;
+    public static double kP = 0.04;
 
 
     public ShooterSubsystem(HardwareMap hwMap){

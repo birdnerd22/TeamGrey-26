@@ -6,43 +6,45 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.commands.AutoAlignCommand;
+import org.firstinspires.ftc.teamcode.commands.DriveCommand;
 import org.firstinspires.ftc.teamcode.commands.FeederCommand;
 import org.firstinspires.ftc.teamcode.commands.IntakeCommand;
-import org.firstinspires.ftc.teamcode.commands.RobotCentricCommand;
+import org.firstinspires.ftc.teamcode.commands.DriveCommand;
 import org.firstinspires.ftc.teamcode.commands.ShooterRPMCommand;
 import org.firstinspires.ftc.teamcode.subsystems.DriveSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.commands.ShootPowerCommand;
 import org.firstinspires.ftc.teamcode.subsystems.PIDdriveSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.RobotCentricSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsystem;
 @TeleOp
 @Config
 public class AllMechanismTele extends OpMode {
     IntakeSubsystem intakeSubsystem;
    // DriveSubsystem driveSubsystem;
-    PIDdriveSubsystem piddrivesubsystem;
+    RobotCentricSubsystem robotCentricSubsystem;
     ShooterSubsystem shooterSubsystem;
     FeederSubsystem feederSubsystem;
-    RobotCentricCommand driveCommand;
+    DriveCommand driveCommand;
     AutoAlignCommand autoAlignCommand;
     IntakeCommand intakeCommand;
     ShooterRPMCommand shooterRPMCommand;
     ShootPowerCommand shootPowerCommand;
     FeederCommand feederCommand;
 
-    Limelight3A limelight;
+    //Limelight3A limelight;
 
 
     @Override
     public void init() {
-        limelight = hardwareMap.get(Limelight3A.class, "limelight");
-        limelight.pipelineSwitch(8);//8 is blue alliance 9 is red
-         piddrivesubsystem = new PIDdriveSubsystem(hardwareMap);
+        //limelight = hardwareMap.get(Limelight3A.class, "limelight");
+        //limelight.pipelineSwitch(8);//8 is blue alliance 9 is red
+         robotCentricSubsystem = new RobotCentricSubsystem(hardwareMap);
          intakeSubsystem = new IntakeSubsystem(hardwareMap);
          shooterSubsystem = new ShooterSubsystem(hardwareMap);
          feederSubsystem = new FeederSubsystem(hardwareMap);
-        driveCommand = new RobotCentricCommand(piddrivesubsystem, gamepad1);
+        driveCommand = new DriveCommand(robotCentricSubsystem, gamepad1);
         //autoAlignCommand = new AutoAlignCommand(piddrivesubsystem, limelight);
         intakeCommand = new IntakeCommand(intakeSubsystem, gamepad2);
         shooterRPMCommand = new ShooterRPMCommand(shooterSubsystem, gamepad2);
@@ -56,7 +58,7 @@ public class AllMechanismTele extends OpMode {
 
     @Override
     public void start() {
-        limelight.start();
+        //limelight.start();
     }
 
     @Override
@@ -78,8 +80,5 @@ public class AllMechanismTele extends OpMode {
         }
 
         telemetry.addData("Shooter RPM", shooterSubsystem.getCurrentRPM());
-        telemetry.addData("Robot X", piddrivesubsystem.getPosX());
-        telemetry.addData("Robot Y", piddrivesubsystem.getPosY());
-        telemetry.addData("Robot Heading", piddrivesubsystem.getHeading());
     }
 }

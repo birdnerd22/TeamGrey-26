@@ -4,13 +4,14 @@ import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.commands.FieldCentricPedro;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-
+@Disabled
     @TeleOp
     public class PedroTele extends OpMode {
 

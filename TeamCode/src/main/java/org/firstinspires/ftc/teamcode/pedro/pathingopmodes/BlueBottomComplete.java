@@ -1,0 +1,83 @@
+package org.firstinspires.ftc.teamcode.pedro.pathingopmodes;
+
+
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+
+import com.pedropathing.api.Paths;
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsystem;
+
+@Autonomous(name = "Blue Bottom Auto", group = "Autonomous")
+public class BlueBottomComplete extends LinearOpMode {
+
+    private Follower follower;
+
+    private final PoseFactory poseFactory = PoseFactory.degrees();
+
+    private final Pose start = poseFactory.of(81.3994, 7.9471, 90);
+    private final Pose path1 = poseFactory.of(131.9442, 34.9808, 180);
+    private final Pose path1Control1 = poseFactory.of(102.9529, 31.9856, 0);
+
+    ShooterSubsystem shooterSubsystem;
+
+    private double timer = 0;
+
+
+    Command shootCommand = Command.build().setExecute(() ->{
+        shooterSubsystem.runToRPM(3550);
+            }).setDone(() -> timer > 8).setEnd(endCondition -> shooterSubsystem.stop());
+
+    // Autonomous routine
+    public Command autoRoutine() {
+        return sequential(
+                shootCommand.raceWith(waitMs(7000)),
+                follow(follower, path1())
+        );// guess shooter timing
+    }
+
+    @Override
+    public void runOpMode() {
+        Scheduler.reset();
+        follower = Constants.create(hardwareMap);
+        follower.setPose(start);
+        follower.update();
+        shooterSubsystem = new ShooterSubsystem(hardwareMap);
+
+        waitForStart();
+        schedule(autoRoutine());
+
+        while (opModeIsActive()) {
+            follower.update();
+            Scheduler.execute();
+            timer = getRuntime();
+
+            telemetry.addData("x", follower.pose().x());
+            telemetry.addData("y", follower.pose().y());
+            telemetry.addData("heading", follower.pose().heading());
+
+            if (follower.currentPath() != null) {
+                telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
+                telemetry.addData("Path number", follower.pathIndex());
+            }
+
+            telemetry.update();
+        }
+    }
+
+    public Path path1() {
+        return Paths.curve(start, path1Control1, path1).linear(start, path1);
+    }
+}

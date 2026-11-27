@@ -27,7 +27,7 @@ public class DriveSubsystem extends SubsystemBase {
         rb.setDirection(DcMotorSimple.Direction.REVERSE);
 
         pinpoint = hwMap.get(GoBildaPinpointDriver.class, "pinpoint");
-        pinpoint.setOffsets(3.122352540023684, 2.3165247759481113, DistanceUnit.INCH);
+        pinpoint.setOffsets(12, 2, DistanceUnit.CM);
         pinpoint.resetPosAndIMU();
 
 

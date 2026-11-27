@@ -11,7 +11,7 @@ public class ShooterRPMCommand extends CommandBase {
     ShooterSubsystem shooterSubsystem;
     private Gamepad gamepad;
     double targetRPM;
-    double tolerance = 300;
+    double tolerance = 150;
 
     public static double target = 4000;
 
@@ -24,14 +24,14 @@ public class ShooterRPMCommand extends CommandBase {
     @Override
     public void execute() {
         if(gamepad.dpad_up){
-            shooterSubsystem.runToRPM(4000); //from the wall
-            targetRPM = 4000;
+            shooterSubsystem.runToRPM(3550); //from the wall
+            targetRPM = 3550;
         } else if(gamepad.dpad_right) {
-            shooterSubsystem.runToRPM(4250); //from the corner
-            targetRPM = 4250;
+            shooterSubsystem.runToRPM(3850); //from the corner
+            targetRPM = 3850;
         }else if(gamepad.dpad_down) {
-            shooterSubsystem.runToRPM(3500);  //close up(1 tile)
-            targetRPM = 3500;
+            shooterSubsystem.runToRPM(3400);  //close up(1 tile)
+            targetRPM = 3400;
         }else if(gamepad.dpad_left){
             shooterSubsystem.runToRPM(target); //idk yet
         } else{

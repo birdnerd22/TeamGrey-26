@@ -44,9 +44,9 @@ public class PIDdriveSubsystem extends SubsystemBase {
         pinpoint = hwMap.get(GoBildaPinpointDriver.class, "pinpoint");
 
         pinpoint.setOffsets(
-                3.122352540023684,
-                2.3165247759481113,
-                DistanceUnit.INCH
+                12,
+                2,
+                DistanceUnit.CM
         );
 
         pinpoint.resetPosAndIMU();

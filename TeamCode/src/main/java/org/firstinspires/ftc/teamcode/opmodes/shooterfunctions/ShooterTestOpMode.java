@@ -1,11 +1,12 @@
 package org.firstinspires.ftc.teamcode.opmodes.shooterfunctions;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.commands.ShootPowerCommand;
 import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsystem;
-
+@Disabled
 @TeleOp
 public class ShooterTestOpMode extends OpMode {
 

@@ -16,7 +16,10 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.commands.FeederCommand;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsystem;
 
 @Autonomous(name = "Top Red Auto", group = "Autonomous")
@@ -31,6 +34,8 @@ import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsystem;
         private final Pose path1Control1 = poseFactory.of(51.775, 95.7688, 0);
 
         ShooterSubsystem shooterSubsystem;
+        IntakeSubsystem intakeSubsystem;
+        FeederSubsystem feederSubsystem;
 
         private double timer = 0;
 
@@ -38,10 +43,17 @@ import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsystem;
         shooterSubsystem.runToRPM(3550);
     }).setDone(() -> timer > 8).setEnd(endCondition -> shooterSubsystem.stop());
 
+    Command cycleCommand = Command.build().setExecute(() ->{
+        intakeSubsystem.setPower(1.0);
+        feederSubsystem.setPower(1.0);
+    }).setEnd(endCondition ->
+    {intakeSubsystem.setPower(0.0);feederSubsystem.setPower(0.0);}).setDone(() -> timer > 8);
+
         // Autonomous routine
         public Command autoRoutine() {
             return sequential(
-                    shootCommand.raceWith(waitMs(7000)),
+                    shootCommand.raceWith(waitMs(2000)),
+                    shootCommand.raceWith(waitMs(5000), cycleCommand),
                     follow(follower, path1())
             );
         }
@@ -53,7 +65,8 @@ import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsystem;
             follower.setPose(start);
             follower.update();
             shooterSubsystem = new ShooterSubsystem(hardwareMap);
-
+            intakeSubsystem = new IntakeSubsystem(hardwareMap);
+            feederSubsystem = new FeederSubsystem(hardwareMap);
             waitForStart();
             schedule(autoRoutine());
 

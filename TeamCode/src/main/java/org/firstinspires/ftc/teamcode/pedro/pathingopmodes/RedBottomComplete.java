@@ -17,6 +17,8 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsystem;
 
 @Autonomous(name = "Red Bottom Auto", group = "Autonomous")
@@ -31,16 +33,25 @@ public class RedBottomComplete extends LinearOpMode {
     private final Pose path1Control1 = poseFactory.of(16.1121, 26.9333, 0);
 
     ShooterSubsystem shooterSubsystem;
+    IntakeSubsystem intakeSubsystem;
+    FeederSubsystem feederSubsystem;
     private double timer = 0;
 
     Command shootCommand = Command.build().setExecute(() ->{
         shooterSubsystem.runToRPM(3550);
     }).setDone(() -> timer > 8).setEnd(endCondition -> shooterSubsystem.stop());
 
+    Command cycleCommand = Command.build().setExecute(() ->{
+        intakeSubsystem.setPower(1.0);
+        feederSubsystem.setPower(1.0);
+    }).setEnd(endCondition ->
+    {intakeSubsystem.setPower(0.0);feederSubsystem.setPower(0.0);}).setDone(() -> timer > 8);
+
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                shootCommand.raceWith(waitMs(7000)),
+                shootCommand.raceWith(waitMs(2000)),
+                shootCommand.raceWith(waitMs(5000), cycleCommand),
                 follow(follower, path1())
         );
     }
@@ -52,6 +63,8 @@ public class RedBottomComplete extends LinearOpMode {
         follower.setPose(start);
         follower.update();
         shooterSubsystem = new ShooterSubsystem(hardwareMap);
+        intakeSubsystem = new IntakeSubsystem(hardwareMap);
+        feederSubsystem = new FeederSubsystem(hardwareMap);
 
         waitForStart();
         schedule(autoRoutine());

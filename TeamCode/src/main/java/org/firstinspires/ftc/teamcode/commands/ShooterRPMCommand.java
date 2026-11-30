@@ -24,14 +24,14 @@ public class ShooterRPMCommand extends CommandBase {
     @Override
     public void execute() {
         if(gamepad.dpad_up){
-            shooterSubsystem.runToRPM(3550); //from the wall
-            targetRPM = 3550;
+            shooterSubsystem.runToRPM(3475); //from the wall
+            targetRPM = 3475;
         } else if(gamepad.dpad_right) {
-            shooterSubsystem.runToRPM(3850); //from the corner
-            targetRPM = 3850;
+            shooterSubsystem.runToRPM(3700); //from the corner
+            targetRPM = 3700;
         }else if(gamepad.dpad_down) {
-            shooterSubsystem.runToRPM(3400);  //close up(1 tile)
-            targetRPM = 3400;
+            shooterSubsystem.runToRPM(3300);  //close up(1 tile)
+            targetRPM = 3300;
         }else if(gamepad.dpad_left){
             shooterSubsystem.runToRPM(target); //idk yet
         } else{
@@ -39,7 +39,7 @@ public class ShooterRPMCommand extends CommandBase {
         }
 
         if(Math.abs(shooterSubsystem.getCurrentRPM() - targetRPM) <= tolerance && shooterSubsystem.getCurrentRPM() != 0){
-            gamepad.rumble(1500);
+            gamepad.rumble(400);
         }
     }
 

@@ -38,7 +38,7 @@ public class RedBottomComplete extends LinearOpMode {
     private double timer = 0;
 
     Command shootCommand = Command.build().setExecute(() ->{
-        shooterSubsystem.runToRPM(3550);
+        shooterSubsystem.runToRPM(3400);
     }).setDone(() -> timer > 8).setEnd(endCondition -> shooterSubsystem.stop());
 
     Command cycleCommand = Command.build().setExecute(() ->{

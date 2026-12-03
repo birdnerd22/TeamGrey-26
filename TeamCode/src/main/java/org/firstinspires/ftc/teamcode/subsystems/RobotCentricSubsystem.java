@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.UnnormalizedAngleUnit;
 
 public class RobotCentricSubsystem extends SubsystemBase {
@@ -41,6 +42,7 @@ public class RobotCentricSubsystem extends SubsystemBase {
         }
 
         pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
+        pinpoint.setOffsets(12, 2, DistanceUnit.CM);
         pinpoint.resetPosAndIMU();
     }
 

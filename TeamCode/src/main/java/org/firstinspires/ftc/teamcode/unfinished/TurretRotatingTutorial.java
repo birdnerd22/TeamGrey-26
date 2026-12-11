@@ -2,8 +2,10 @@ package org.firstinspires.ftc.teamcode.unfinished;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+@Disabled
 @Config
 @TeleOp(name = "Auto Align Turret PD Tuning")
 public class TurretRotatingTutorial extends OpMode {

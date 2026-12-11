@@ -45,7 +45,7 @@ public class AllMechanismTele extends OpMode {
          shooterSubsystem = new ShooterSubsystem(hardwareMap);
          feederSubsystem = new FeederSubsystem(hardwareMap);
         driveCommand = new DriveCommand(robotCentricSubsystem, gamepad1);
-        //autoAlignCommand = new AutoAlignCommand(piddrivesubsystem, limelight);
+
         intakeCommand = new IntakeCommand(intakeSubsystem, gamepad2);
         shooterRPMCommand = new ShooterRPMCommand(shooterSubsystem, gamepad2);
         shootPowerCommand = new ShootPowerCommand(shooterSubsystem, gamepad2);
